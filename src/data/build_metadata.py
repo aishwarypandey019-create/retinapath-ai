@@ -23,7 +23,7 @@ def load_aptos(root):
     out = pd.DataFrame({
         "image_id": df["id_code"],
         "dataset": "aptos2019",
-        "path": df["id_code"].map(lambda x: str(root / "train_images" / f"{x}.png")),
+        "path": df["id_code"].map(lambda x: str(root / "train" / f"{x}.jpg") if (root / "train").exists() else str(root / "train_images" / f"{x}.png")),
         "dr_grade": df["diagnosis"],
         "quality_label": pd.NA,       # APTOS has no quality labels
         "patient_id": df["id_code"],  # no patient IDs given: one image = one patient
