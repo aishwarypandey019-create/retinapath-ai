@@ -4,9 +4,9 @@ import argparse
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import cohen_kappa_score, roc_auc_score
+from sklearn.metrics import cohen_kappa_score, roc_auc_score, roc_curve
 
-NAMES = ["QWK", "ref_AUC", "ref_sens"]
+NAMES = ["QWK", "ref_AUC", "ref_sens", "sens@90spec"]
 
 
 def wm(y, P, w):
@@ -15,9 +15,11 @@ def wm(y, P, w):
         qwk = cohen_kappa_score(y, pred, weights="quadratic", sample_weight=w)
         auc = roc_auc_score(ref, pr, sample_weight=w)
         sens = (w * ((pr >= 0.5) & (ref == 1))).sum() / (w * (ref == 1)).sum()
-        return np.array([qwk, auc, sens])
+        fpr, tpr, _ = roc_curve(ref, pr, sample_weight=w)
+        s90 = float(np.interp(0.10, fpr, tpr))   # sensitivity at 90% specificity
+        return np.array([qwk, auc, sens, s90])
     except Exception:
-        return np.full(3, np.nan)
+        return np.full(4, np.nan)
 
 
 def main():
