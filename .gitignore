@@ -9,3 +9,4 @@ data/processed/
 *.onnx
 mlruns/
 .env
+results/preds/
