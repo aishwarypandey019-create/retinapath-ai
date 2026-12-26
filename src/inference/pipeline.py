@@ -110,7 +110,10 @@ class RetinaPath:
         return {"quality": {t: float(v) for t, v in zip(TIERS, q)}, "quality_tier": tier,
                 "grade_probs": {g: float(v) for g, v in zip(GRADES, probs)},
                 "grade": GRADES[int(probs.argmax())], "p_referable": p_ref,
-                "decision": decision, "message": MESSAGES[decision], "disclaimer": DISCLAIMER,
+                "decision": decision,
+                "message": MESSAGES[decision] + (" Image quality is low, so a repeat image is also recommended."
+                                                 if tier == "Reject" and decision == "refer" else ""),
+                "disclaimer": DISCLAIMER,
                 "image": rgb, "heatmap": None if heat is None else overlay(rgb, heat)}
 
 
