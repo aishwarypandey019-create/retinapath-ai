@@ -39,7 +39,7 @@ def run(cal, ev, alphas, delta):
     neg = ev["ref"].values == 0
     rows = []
     for alpha in alphas:
-        for mode in ["global", "tier", "tier+recapture"]:
+        for mode in ["global", "tier", "tier+recapture", "tier+gated"]:
             t, recap = policy_thresholds(cal, ev, alpha, delta, mode)
             r = evaluate(ev, t, recap)
             cleared = (ev["p_ref"].values < t) & ~recap

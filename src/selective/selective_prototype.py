@@ -53,6 +53,8 @@ def policy_thresholds(val, test, alpha, delta, mode):
                 continue
             pos = val.loc[(val["ref"] == 1) & (val["qtier"] == tier), "p_ref"]
             t[rows] = threshold(pos, alpha, delta)
+            if mode == "tier+gated" and tier == "Reject":
+                recap |= rows & (test["p_ref"].values < t)   # retake only if it would have been cleared
     return t, recap
 
 
