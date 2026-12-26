@@ -48,7 +48,7 @@ def run(cal, ev, alphas, delta):
                 m = neg & (ev["tier"] == tier).values
                 r[f"negclr_{tier}"] = (cleared & m).sum() / max(m.sum(), 1)
             r["viol_all"] = float(r["miss_all"] > alpha)
-            r["viol_tier"] = float(max(r["miss_Good"], r["miss_Usable"], r["miss_Reject"]) > alpha)
+            r["viol_tier"] = float(max(r["pmiss_Good"], r["pmiss_Usable"], r["pmiss_Reject"]) > alpha)
             rows.append({"alpha": alpha, "policy": mode, **r})
     return rows
 

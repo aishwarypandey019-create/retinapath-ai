@@ -66,6 +66,9 @@ def evaluate(test, t, recap):
     for tier in TIERS:                                    # true quality tier (EyeQ labels)
         m = (test["tier"] == tier).values & ref
         row[f"miss_{tier}"] = (cleared & m).sum() / max(m.sum(), 1)
+    for tier in TIERS:                                    # predicted tier: what the policy calibrates on
+        m = (test["qtier"] == tier).values & ref
+        row[f"pmiss_{tier}"] = (cleared & m).sum() / max(m.sum(), 1)
     return row
 
 
