@@ -13,6 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--files", nargs="+", required=True)
 ap.add_argument("--name", default="ens")
 ap.add_argument("--out", default=None)
+ap.add_argument("--save_probs", default=None)
 a = ap.parse_args()
 
 runs = [pd.read_csv(f).sort_values(["dataset", "image_id"]).reset_index(drop=True) for f in a.files]
@@ -27,3 +28,6 @@ t = pd.concat([tier_table(d[d["dataset"] == ds], f"{ds}_{a.name}") for ds in ["e
 print(t.to_string(index=False, float_format=lambda v: f"{v:.3f}"))
 if a.out:
     t.to_csv(a.out, index=False)
+if a.save_probs:
+    d["p_ref"] = d[["p2", "p3", "p4"]].sum(axis=1)
+    d.to_csv(a.save_probs, index=False)
