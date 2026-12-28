@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "delta": 0.1,
+    "dataset": "eyeq",
+    "val_files": [
+      "results/preds/probs_ens3cal_val.csv"
+    ],
+    "n_referable": {
+      "all": 356,
+      "Good": 168,
+      "Usable": 67,
+      "Reject": 121
+    }
+  },
+  "alpha_0.10": {
+    "global": 0.04239643149656352,
+    "Good": 0.024257632622483653,
+    "Usable": 0.042435909459478734,
+    "Reject": 0.04239643149656352
+  },
+  "alpha_0.05": {
+    "global": 0.01674630093692473,
+    "Good": 0.012336692295147753,
+    "Usable": 0.009557542863690274,
+    "Reject": 0.012105550827798225
+  }
+}

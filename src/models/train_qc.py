@@ -85,7 +85,7 @@ def main():
     np.random.seed(a.seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     os.makedirs(a.out, exist_ok=True)
-    tag = f"{a.variant}_s{a.seed}"
+    tag = f"{a.variant}_s{a.seed}" + ("" if a.arch == "efficientnet_b0" else f"_{a.arch}")
     print("device:", dev, "| variant:", a.variant, "| seed:", a.seed, flush=True)
 
     df = pd.read_csv(a.meta)
