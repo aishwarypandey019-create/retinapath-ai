@@ -57,7 +57,7 @@ def predict(model, loader, dev):
     model.eval()
     P, Y = [], []
     for x, q, y, _ in loader:
-        with torch.autocast(device_type=dev, enabled=(dev == "cuda")):
+        with torch.autocast(device_type=dev, enabled=False):
             out, _ = model(x.to(dev, non_blocking=True), q.to(dev))
         P.append(out.float().softmax(1).cpu().numpy())
         Y.append(y.numpy())
@@ -121,7 +121,7 @@ def main():
     best, best_path = -2.0, f"{a.out}/qc_{tag}.pth"
     for ep in range(a.epochs):
         model.train()
-        t0, tot, n = time.time(), 0.0, 0
+        t0, tot, n, bad = time.time(), 0.0, 0, 0
         for x, q, y, yq in tr:
             x, q = x.to(dev, non_blocking=True), q.to(dev)
             y, yq = y.to(dev), yq.to(dev)
@@ -131,7 +131,13 @@ def main():
             loss = crit(out.float(), y)
             if qout is not None:
                 loss = loss + a.aux_w * crit_q(qout.float(), yq)
+            if not torch.isfinite(loss):
+                bad += 1
+                sched.step()
+                continue
             scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             scaler.step(opt)
             scaler.update()
             sched.step()
@@ -140,8 +146,8 @@ def main():
         P, Y = predict(model, va, dev)
         m = metrics(Y, P)
         score = m["qwk"] if m["qwk"] == m["qwk"] else -1.0
-        print(f"epoch {ep + 1}/{a.epochs} loss {tot / n:.4f} val_qwk {m['qwk']:.4f} "
-              f"val_ref_auc {m['ref_auc']:.4f} ({time.time() - t0:.0f}s)", flush=True)
+        print(f"epoch {ep + 1}/{a.epochs} loss {tot / max(n, 1):.4f} val_qwk {m['qwk']:.4f} "
+              f"val_ref_auc {m['ref_auc']:.4f} skipped {bad} ({time.time() - t0:.0f}s)", flush=True)
         if score > best:
             best = score
             torch.save(model.state_dict(), best_path)
