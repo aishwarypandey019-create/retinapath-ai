@@ -10,7 +10,7 @@ data/processed/
 mlruns/
 .env
 results/preds/
-models/
+/models/
 sample_images/
-models/
+/models/
 results/figures/demo*.png
