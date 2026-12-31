@@ -1,0 +1,5 @@
+dataset,score,auc,n_ungradable
+ddr_valid,p_reject,0.9929093783112439,230
+ddr_valid,1-p_good,0.9883583178446734,230
+ddr_test,p_reject,0.9872775473737788,346
+ddr_test,1-p_good,0.9803677340087067,346
