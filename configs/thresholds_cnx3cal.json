@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "delta": 0.1,
+    "dataset": "eyeq",
+    "val_files": [
+      "results/preds/probs_cnx3cal_val.csv"
+    ],
+    "n_referable": {
+      "all": 356,
+      "Good": 168,
+      "Usable": 67,
+      "Reject": 121
+    }
+  },
+  "alpha_0.10": {
+    "global": 0.05805423791483333,
+    "Good": 0.031917745976796086,
+    "Usable": 0.05711099308155572,
+    "Reject": 0.05261027639901694
+  },
+  "alpha_0.05": {
+    "global": 0.020442680068754673,
+    "Good": 0.013624795609714142,
+    "Usable": 0.016026153488112666,
+    "Reject": 0.025412504432395365
+  }
+}

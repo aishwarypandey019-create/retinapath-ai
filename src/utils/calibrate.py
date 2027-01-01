@@ -31,7 +31,7 @@ def ece(conf, hit, bins=15):
 
 def table(d, T):
     rows = []
-    for ds in ["eyeq", "aptos2019"]:
+    for ds in sorted(d["dataset"].unique()):
         for tier in ["ALL", "Good", "Usable", "Reject"]:
             s = d[d["dataset"] == ds]
             s = s if tier == "ALL" else s[s["tier"] == tier]
