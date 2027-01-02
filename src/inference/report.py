@@ -53,7 +53,7 @@ def build_report(res, patient_id="", alpha="0.10", policy="gated"):
         el.append(Paragraph("Note: image quality is low. The grade and heatmap are shown for transparency "
                             "only and are not reliable.", s["Normal"]))
     el += [Paragraph("Method and limits", s["Heading3"]),
-           Paragraph(f"Two EfficientNet-B0 models (image quality; DR severity) trained on EyeQ and APTOS 2019. "
+           Paragraph(f"An ensemble of three ConvNeXt-Tiny DR graders (temperature-scaled probabilities) and three image-quality models, trained on EyeQ and APTOS 2019. "
                      f"Automatic clearing uses a threshold calibrated on validation data for a target miss rate "
                      f"of {alpha} (90% confidence); poor-quality policy: {policy}. Heatmaps are coarse and show "
                      f"model attention, not lesion outlines. Performance on other cameras and populations has "
